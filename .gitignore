@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+chroma_db/
+!chroma_db/.gitkeep
+data/images/*
+!data/images/.gitkeep
+.venv/
+.playwright-mcp/

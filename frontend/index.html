@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archivo de fauna — búsqueda semántica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">Prueba de concepto · embeddings multimodales</p>
+    <h1>Archivo de fauna</h1>
+    <p class="lede">
+      Describe un animal con tus palabras y el archivo recupera los especímenes
+      más cercanos en el espacio vectorial.
+    </p>
+
+    <form id="search-form" class="search" autocomplete="off">
+      <input
+        id="query"
+        name="query"
+        type="text"
+        placeholder='Prueba "un animal con rayas" o "mamífero acuático"'
+        maxlength="500"
+        required
+      />
+      <label class="topk-label" for="top-k">resultados</label>
+      <select id="top-k" name="top-k">
+        <option value="3">3</option>
+        <option value="5" selected>5</option>
+        <option value="8">8</option>
+        <option value="12">12</option>
+        <option value="20">20</option>
+      </select>
+      <button type="submit" id="search-button">Buscar</button>
+    </form>
+  </header>
+
+  <main>
+    <!-- Estados: solo uno visible a la vez (controlado desde app.js) -->
+    <p id="status" class="status" hidden></p>
+    <p id="error" class="status status--error" hidden></p>
+    <p id="empty" class="status" hidden>
+      Sin coincidencias en el archivo. Prueba a describir el animal de otra forma.
+    </p>
+
+    <section id="results" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="colophon">
+    Gemini Embedding 2 vía OpenRouter · ChromaDB persistente · FastAPI
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

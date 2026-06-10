@@ -1,0 +1,247 @@
+/* ------------------------------------------------------------------
+   Archivo de fauna — estética de archivo de especímenes.
+   Paleta: verde botánico profundo, hueso, ocre ámbar como acento.
+   Tipos: Fraunces (display) · Inter (cuerpo) · IBM Plex Mono (datos).
+   Firma visual: la "regla" de similitud bajo cada espécimen.
+------------------------------------------------------------------- */
+
+:root {
+  --ink: #0f1a14;        /* fondo: verde botánico casi negro */
+  --ink-soft: #18261d;   /* tarjetas */
+  --line: #2c3d31;       /* bordes y reglas */
+  --bone: #e9e5d8;       /* texto principal */
+  --bone-dim: #9aa595;   /* texto secundario */
+  --amber: #d9a441;      /* acento: etiquetas y regla de score */
+  --display: "Fraunces", serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- cabecera ---------- */
+
+.masthead {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 56px 24px 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.02;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  color: var(--bone-dim);
+  max-width: 52ch;
+  margin: 0 0 28px;
+}
+
+/* ---------- buscador ---------- */
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.search input[type="text"] {
+  flex: 1 1 320px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 16px;
+  padding: 12px 14px;
+}
+
+.search input[type="text"]::placeholder { color: var(--bone-dim); opacity: 0.7; }
+
+.topk-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bone-dim);
+}
+
+.search select {
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 11px 10px;
+}
+
+.search button {
+  background: var(--amber);
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.search button:hover { background: #e7b85e; }
+.search button:disabled { opacity: 0.55; cursor: wait; }
+
+.search input:focus-visible,
+.search select:focus-visible,
+.search button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ---------- estados ---------- */
+
+main {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  flex: 1;
+}
+
+.status {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--bone-dim);
+  margin: 8px 0 24px;
+}
+
+.status--error { color: #e08a7a; }
+
+/* ---------- grid de especímenes ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.specimen {
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  animation: rise 240ms ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen { animation: none; }
+}
+
+.specimen img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--ink);
+}
+
+.specimen .tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px 4px;
+}
+
+.specimen .animal {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.specimen .score {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--bone);
+}
+
+.specimen .filename {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--bone-dim);
+  padding: 0 12px 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Firma: regla de similitud, como una escala milimetrada */
+.rule {
+  height: 6px;
+  margin: 0 12px 12px;
+  background:
+    repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 8px);
+  position: relative;
+}
+
+.rule .fill {
+  position: absolute;
+  inset: 2px auto 2px 0;
+  background: var(--amber);
+}
+
+/* ---------- pie ---------- */
+
+.colophon {
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--bone-dim);
+  text-align: center;
+  padding: 18px 24px;
+}
+
+@media (max-width: 520px) {
+  .masthead { padding-top: 36px; }
+  .search button { flex: 1 1 100%; }
+}
